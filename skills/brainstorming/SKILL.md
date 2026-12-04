@@ -3,7 +3,7 @@ name: brainstorming
 description: >-
   Turn a rough idea into a committed spec before any code is written. Use when
   the user describes a new feature, a significant change, or says "I want X"
-  without a concrete design. Do NOT use for small fixes, typos, refactors, or
+  without a concrete design. Not for small fixes, typos, refactors, or
   questions — those need no spec.
 ---
 
@@ -19,18 +19,18 @@ Turn an idea into a spec through dialogue, then commit the spec to git. The
 spec — not the conversation — is the contract implementation works against.
 
 <HARD-GATE>
-Do NOT write production code, scaffold anything, or dispatch implementer
-agents until the spec file is written, the user has READ IT and explicitly
-approved it, and it is committed.
+No production code, scaffolding, or implementer dispatch until the spec file
+is written, the user has read it and explicitly approved it, and it is
+committed.
 
-Spec approval is its own stop point. Approval of a plan, a proposal, or a
-conversation that _mentions_ the spec is NOT approval of the spec — only an
-explicit yes to the finished spec file counts. If you are operating under an
-approved Plan-Mode plan that includes writing this spec: write the spec,
-present it, then END YOUR TURN and wait. The plan resumes only after the
-spec itself is approved.
+Spec approval is its own stop point. Approving a plan, a proposal, or a
+conversation that mentions the spec is not approval of the spec — only a yes
+to the finished spec file counts (`/powers:approve` counts). If you're working
+under an approved plan-mode plan that includes writing this spec: write the
+spec, present it, then end your turn and wait. The plan resumes once the spec
+itself is approved.
 
-No project is "too simple" — a simple project just gets a short spec.
+A simple project still gets a spec — a short one.
 </HARD-GATE>
 
 ## Process
@@ -42,15 +42,18 @@ design-doc edit (and commit), not a silent divergence. If the request spans
 multiple independent subsystems, say so before refining details — help
 decompose it, then brainstorm the first piece; each piece gets its own spec.
 
-**2. Ask questions — one at a time.** One question per message, never a
-batch. Prefer multiple choice when the options are enumerable. Focus on
-purpose, constraints, and success criteria. Stop asking when you could write
-the spec without guessing.
+**2. Ask questions.** Use AskUserQuestion when the answers are enumerable —
+a few independent multiple-choice questions can share one dialog, but a
+question whose answer shapes the next one waits its turn. Ask open-ended
+questions one per message. Focus on purpose, constraints, and success
+criteria. Stop asking when you could write the spec without guessing.
 
 **3. Propose 2–3 approaches.** Present them conversationally with tradeoffs,
 leading with your recommendation and why. Apply YAGNI ruthlessly: strip
 anything not needed for the stated goal from every option, and say what you
-stripped.
+stripped. When the options differ in shape — a data model, an API, a layout —
+AskUserQuestion with a preview per option lets the user compare sketches
+side by side.
 
 **4. Present the design in sections.** Each section short enough to review in
 one read (a few sentences to ~200 words). Ask after each section whether it's

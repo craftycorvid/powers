@@ -1,9 +1,8 @@
 # powers
 
-A thin, personal plugin for a disciplined dev workflow, running in both
-Claude Code and OpenCode:
+A thin, personal Claude Code plugin for a disciplined dev workflow:
 **brainstorm → committed spec → test-first implementation in worktrees →
-adversarial review → hard verify gate.**
+hard verify gate → review against the spec.**
 
 ## What's in the box
 
@@ -21,25 +20,22 @@ adversarial review → hard verify gate.**
   off to the tdd bug flow. Adapted from [obra/superpowers](https://github.com/obra/superpowers) (MIT).
 - **`implementer` agent** — one task per dispatch, test-first, in an isolated
   worktree, commits before finishing. Stops and reports on spec ambiguity.
-- **`code-reviewer` agent** — read-only, small/cheap model (haiku in Claude
-  Code), reviews a diff against its spec for correctness, scope creep, and
-  missing tests.
-- **verify gate** — a `SubagentStop` hook (Claude Code) / subagent-completion
-  hook (OpenCode). Blocks a finishing subagent if it changed source without
-  tests (`VERIFY_LEVEL=tdd`) or if the repo's verify command fails.
+- **`spec-reviewer` agent** — read-only, checks a change against its spec:
+  acceptance criteria met and tested, no scope creep, no crossed non-goals.
+  Bug-hunting is left to the built-in `/code-review`, which follows
+  `CLAUDE.md` and takes commit ranges.
+- **verify gate** — a `SubagentStop` hook, matched to the `implementer`
+  agent only. Blocks it from finishing if it changed source without tests
+  (`VERIFY_LEVEL=tdd`) or if the repo's verify command fails. Other subagents
+  (Explore, Plan, reviewers) are never gated.
 - **`setup` skill** — `/powers:setup` rolls a repo out: detects test/build
-  commands, asks for `VERIFY_LEVEL`, generates AGENTS.md and/or CLAUDE.md plus
-  verify.sh, commits.
+  commands, asks for `VERIFY_LEVEL`, generates CLAUDE.md plus verify.sh, sets
+  `worktree.baseRef`, commits.
 - **`approve` shortcut** — `/powers:approve` after reviewing a pending spec
   or design doc: counts as explicit approval and commits it; a spec then
   continues into plan mode. User-invoked only.
-- **`ship` shortcut** — `/powers:ship` when the branch's work is done: opens
-  the PR, requests + waits for Copilot's review, fixes what's relevant, states
-  why the rest was skipped. User-invoked only.
 
 ## Install
-
-### Claude Code
 
 The repo is its own marketplace:
 
@@ -48,43 +44,35 @@ The repo is its own marketplace:
 /plugin install powers@powers
 ```
 
-### OpenCode
-
-Add the plugin:
-
-```
-opencode plugin add github:craftycorvid/powers
-```
-
-The plugin registers the skills, the `/powers/approve`, `/powers/ship`, and
-`/powers/setup` commands, and the verify gate from this repo's `skills/` and
-`scripts/`. The `implementer` and `code-reviewer` agents are installed as
-global files by `/powers/setup`, because OpenCode plugins cannot register
-agents themselves.
-
 ## Per-repo rollout
 
-Run `/powers:setup` (Claude Code) or `/powers/setup` (OpenCode) in the repo. It
-detects the project's test/build commands,
+Run `/powers:setup` in the repo. It detects the project's test/build commands,
 asks which `VERIFY_LEVEL` you want (`tdd` strict / `build` relaxed), generates
-`CLAUDE.md` (Claude Code) and/or `AGENTS.md` (OpenCode) and `scripts/verify.sh`
-from the templates, runs verify.sh to prove it works, and commits them. If both
-harnesses are in use it writes both instruction files with identical content.
-It never overwrites existing files — on an already-configured repo it only
-offers what's missing.
+`CLAUDE.md` and `scripts/verify.sh` from the templates, sets
+`worktree.baseRef: "head"` in `.claude/settings.json`, runs verify.sh to prove
+it works, and commits them. It never overwrites existing files — on an
+already-configured repo it only offers what's missing.
 
 Manual fallback (what setup automates):
 
-1. `CLAUDE.md` / `AGENTS.md` — copy the matching template from `templates/`,
-   fill in invariants, commands, pointers, and the `VERIFY_LEVEL=` line.
-   Claude Code reads `CLAUDE.md`; OpenCode reads `AGENTS.md`.
+1. `CLAUDE.md` — copy `templates/CLAUDE.md.template`, fill in invariants,
+   commands, pointers, and the `VERIFY_LEVEL=` line.
 2. `scripts/verify.sh` — copy `templates/verify.sh.template`, point it at the
-   repo's real test command. Non-zero exit blocks subagents from finishing.
+   repo's real test command. Non-zero exit blocks the implementer from
+   finishing.
    (Without it the gate falls back to auto-detection — package.json test
    script, Cargo.toml, gradlew — and warns loudly if it finds nothing.)
    It must be safe to run in a fresh checkout — worktree agents start with no
    deps installed; see the bootstrap guard in the template.
-3. `docs/specs/` — created automatically by the first brainstorm.
+3. `.claude/settings.json` — `{ "worktree": { "baseRef": "head" } }`.
+   Subagent worktrees otherwise branch from the remote default branch, and an
+   implementer on a feature branch won't see the spec committed there.
+4. `docs/specs/` — created automatically by the first brainstorm.
+
+Upgrading a repo set up before 0.7.0: run `/powers:setup` again to add the
+`worktree.baseRef` setting. The gate now reads `VERIFY_LEVEL` from
+`CLAUDE.md` only — a repo that declared it only in `AGENTS.md` falls back to
+`tdd` until the line moves.
 
 ## Overriding per repo
 
@@ -94,24 +82,26 @@ Manual fallback (what setup automates):
   repo's constitution. `VERIFY_LEVEL=build` is the built-in relaxation.
 - Uninstall entirely: `/plugin uninstall powers@powers`.
 
-## OpenCode differences
+## Shipping
 
-Same skills, same discipline, different harness plumbing:
+Use Claude Code's built-in `/ship`: it commits, pushes, opens the PR, reviews
+it, then watches it — fixing review findings and failing checks, answering
+threads — until it's merged or closed (up to 7 days). `/steward` is the same
+watch without the up-front review.
 
-- The verify gate runs as a plugin hook on **subagent completion** rather than
-  Claude Code's `SubagentStop`, with the same `BLOCKED` semantics — a failing
-  gate fails the parent's subagent call and the model can redispatch.
-- Skills and commands are registered by the plugin directly from the same
-  `skills/*/SKILL.md` files; nothing is duplicated.
-- Commands are `/powers/approve`, `/powers/ship`, and `/powers/setup`
-  (slash, not colon).
-- Agents install to `~/.config/opencode/agents/` via `/powers/setup`, since
-  plugins cannot register agents. The code-reviewer pins a small model
-  (`model:` in the agent file) for cheap reviews — edit or remove that line to
-  use another model or inherit the session's.
-- The `implementer` creates its own git worktree, moves its session into it
-  (`session_move`), and stays there — the gate inspects the worktree on
-  completion; the dispatcher merges and cleans up.
+The watch only reads bot comments from bots you name. For GitHub Copilot's
+review, request it on the PR (or turn on automatic Copilot review in the repo
+settings) and name its login, `copilot-pull-request-reviewer[bot]`, with `+`.
+
+The "never weaken a test or the spec to make feedback go away" rule lives in
+the `CLAUDE.md` template, so it applies to `/ship`'s fixes like everything
+else.
+
+## Evals
+
+`evals/` holds a `claude plugin eval` suite that runs each skill's scenario
+with and without the plugin. The Δ column shows whether a skill still changes
+what the current model does; see `evals/README.md` for the command.
 
 ## How is this different from superpowers?
 
@@ -123,5 +113,5 @@ them. Deliberately absent, and what covers it instead:
 | Worktree management skill          | `isolation: worktree` agent frontmatter     |
 | Plan orchestrator / task sequencer | Plan Mode + subagent dispatch               |
 | Session-start skill index hook     | Skill auto-routing from descriptions        |
-| Multi-harness compatibility layer  | Native plugin for both Claude Code and OpenCode |
-| Review-loop orchestration          | One `code-reviewer` agent; native iteration |
+| Correctness review                 | Built-in `/code-review` (`spec-reviewer` covers spec conformance only) |
+| PR → review → fix loop             | Built-in `/ship` and `/steward` (see Shipping) |
