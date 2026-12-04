@@ -58,7 +58,8 @@ Manual fallback (what setup automates):
 1. `CLAUDE.md` — copy `templates/CLAUDE.md.template`, fill in invariants,
    commands, pointers, and the `VERIFY_LEVEL=` line.
 2. `scripts/verify.sh` — copy `templates/verify.sh.template`, point it at the
-   repo's real test command. Non-zero exit blocks subagents from finishing.
+   repo's real test command. Non-zero exit blocks the implementer from
+   finishing.
    (Without it the gate falls back to auto-detection — package.json test
    script, Cargo.toml, gradlew — and warns loudly if it finds nothing.)
    It must be safe to run in a fresh checkout — worktree agents start with no
@@ -90,6 +91,12 @@ settings) and name its login, `copilot-pull-request-reviewer[bot]`, with `+`.
 The "never weaken a test or the spec to make feedback go away" rule lives in
 the `CLAUDE.md` template, so it applies to `/ship`'s fixes like everything
 else.
+
+## Evals
+
+`evals/` holds a `claude plugin eval` suite that runs each skill's scenario
+with and without the plugin. The Δ column shows whether a skill still changes
+what the current model does; see `evals/README.md` for the command.
 
 ## How is this different from superpowers?
 
