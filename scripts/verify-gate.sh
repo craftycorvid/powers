@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
-# verify-gate.sh — SubagentStop hook. Blocks a subagent from finishing if it
-# changed code without verification, or (VERIFY_LEVEL=tdd) changed production
-# source with no test changes. Exit 0 = allow; exit 2 = block, stderr is fed
-# back to the subagent. Fail-closed on real failures, silent when idle.
+# verify-gate.sh — SubagentStop hook, matched to the implementer agent only
+# (hooks.json). Blocks it from finishing if it changed code without
+# verification, or (VERIFY_LEVEL=tdd) changed production source with no test
+# changes. Exit 0 = allow; exit 2 = block, stderr is fed back to the subagent.
+# Fail-closed on real failures, silent when idle.
+#
+# Read-only agents (Explore, Plan, reviewers) must never reach this script:
+# the changed-file set below is the whole branch, not one agent's work, so
+# they would be blocked for changes they can't fix.
 set -uo pipefail
 
 # Run where the subagent worked: hook stdin JSON carries "cwd", which points

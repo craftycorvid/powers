@@ -23,9 +23,10 @@ adversarial review → hard verify gate.**
 - **`code-reviewer` agent** — read-only, small/cheap model (haiku in Claude
   Code), reviews a diff against its spec for correctness, scope creep, and
   missing tests.
-- **verify gate** — a `SubagentStop` hook. Blocks a finishing subagent if it
-  changed source without tests (`VERIFY_LEVEL=tdd`) or if the repo's verify
-  command fails.
+- **verify gate** — a `SubagentStop` hook, matched to the `implementer`
+  agent only. Blocks it from finishing if it changed source without tests
+  (`VERIFY_LEVEL=tdd`) or if the repo's verify command fails. Other subagents
+  (Explore, Plan, reviewers) are never gated.
 - **`setup` skill** — `/powers:setup` rolls a repo out: detects test/build
   commands, asks for `VERIFY_LEVEL`, generates CLAUDE.md plus verify.sh,
   commits.
