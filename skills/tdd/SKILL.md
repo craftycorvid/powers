@@ -10,9 +10,11 @@ description: >-
 
 ## The Iron Law
 
-No production code without a failing test that demands it. If production code
-exists before its test, delete it and start again from the test — code written
-first tends to get a test written *to pass*, which proves nothing.
+No production code without a failing test that demands it. If you wrote
+production code before its test, delete it and start again from the test —
+code written first tends to get a test written *to pass*, which proves
+nothing. This is about new code you write, not existing code that predates
+its tests.
 
 ## Features
 

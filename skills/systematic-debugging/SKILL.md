@@ -5,7 +5,7 @@ description: >-
   behaving unexpectedly; when a previously-passing test starts failing; when
   behavior differs between environments (works locally, fails on device/CI/
   server); or whenever the cause isn't already obvious from the error message.
-  Do NOT use when the error states the cause (missing import, typo, lint/type
+  Not for when the error states the cause (missing import, typo, lint/type
   error, wrong path), when the fix is a self-evident one-liner, or for new
   code that simply doesn't work yet — that's the tdd loop, not debugging.
 ---
@@ -54,17 +54,16 @@ variables in one step: a fix you can't attribute is a fix you can't trust.
 ## Root Cause, Not Symptom
 
 A fix must explain *why* the failure happened. Defensive additions — null
-checks, try/catch, optional chaining, retries, sleeps — are forbidden as
-fixes unless the investigation shows the absence of that guard IS the root
-cause. If a change would make the symptom disappear without explaining the
+checks, try/catch, optional chaining, retries, sleeps — don't count as fixes
+unless the investigation shows the missing guard is the root cause. If a change would make the symptom disappear without explaining the
 mechanism, it's a symptom patch: reject it and keep investigating.
 
 ## Circuit Breaker: Three Strikes
 
-If 3 fix attempts have failed, STOP — you are guessing, and desperation
+If 3 fix attempts have failed, stop — you're guessing, and desperation
 patches are worse than no fix. Re-read the failing code paths end to end,
 question your architectural assumptions out loud, then report findings and
-remaining hypotheses to the user. Do not attempt a fourth patch.
+remaining hypotheses to the user instead of attempting a fourth patch.
 
 ## When Root Cause Is Found
 

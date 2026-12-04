@@ -4,7 +4,7 @@ description: >-
   Set up the current repo for the powers workflow: generate CLAUDE.md and
   scripts/verify.sh from the plugin templates, detecting what's detectable and
   asking about the rest. Use when the user asks to set up / initialize powers
-  in a repo. NOT for general project scaffolding.
+  in a repo. Not for general project scaffolding.
 allowed-tools: Read, Write, Edit, Bash(git *), Bash(chmod *), Bash(cp *), Bash(mkdir *), Bash(bash scripts/verify.sh), Bash(scripts/verify.sh)
 ---
 

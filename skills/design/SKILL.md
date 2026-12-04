@@ -4,7 +4,7 @@ description: >-
   Turn a new-project idea into a committed docs/DESIGN.md — a high-level view
   of the project and a phased plan for building it. Use when the user wants to
   start a new project ("I want to build X") and little or no code exists yet.
-  NOT for features or changes inside an existing codebase — that's
+  Not for features or changes inside an existing codebase — that's
   brainstorming — and not for small fixes or questions.
 ---
 
@@ -28,16 +28,16 @@ DESIGN.md holds the high-level view — what the project is, how it's shaped,
 and the phased path to building it. It is the map the specs are drawn on.
 
 <HARD-GATE>
-Do NOT write production code, scaffold anything, or dispatch implementer
-agents until docs/DESIGN.md is written, the user has READ IT and explicitly
-approved it, and it is committed.
+No production code, scaffolding, or implementer dispatch until
+docs/DESIGN.md is written, the user has read it and explicitly approved it,
+and it is committed.
 
-Design approval is its own stop point. Approval of a conversation that
-_mentions_ the design is NOT approval of the document — only an explicit yes
-to the finished DESIGN.md counts (`/powers:approve` counts). Present it, then
-END YOUR TURN and wait.
+Design approval is its own stop point. Approving a conversation that
+mentions the design is not approval of the document — only a yes to the
+finished DESIGN.md counts (`/powers:approve` counts). Present it, then end
+your turn and wait.
 
-No project is "too simple" — a simple project just gets a short design doc.
+A simple project still gets a design doc — a short one.
 </HARD-GATE>
 
 ## Process
@@ -45,15 +45,19 @@ No project is "too simple" — a simple project just gets a short design doc.
 **1. Look at what exists.** An empty repo, a prototype, a README with
 ambitions? Start from reality, not from the idea alone.
 
-**2. Ask questions — one at a time.** One question per message, never a
-batch. Prefer multiple choice when the options are enumerable. Focus on
-purpose, users, constraints, tech preferences, and what success looks like.
+**2. Ask questions.** Use AskUserQuestion when the answers are enumerable —
+a few independent multiple-choice questions can share one dialog, but a
+question whose answer shapes the next one waits its turn. Ask open-ended
+questions one per message. Focus on purpose, users, constraints, tech preferences, and what
+success looks like.
 Stop asking when you could write the design without guessing.
 
 **3. Propose 2–3 architecture directions.** Present them conversationally
 with tradeoffs, leading with your recommendation and why. Apply YAGNI
 ruthlessly: strip anything not needed for the stated goal from every option,
-and say what you stripped.
+and say what you stripped. When the options differ in shape — a data model, an API, a layout —
+AskUserQuestion with a preview per option lets the user compare sketches
+side by side.
 
 **4. Present the design in sections.** Each section short enough to review in
 one read. Ask after each section whether it's right so far; revise before
