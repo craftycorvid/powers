@@ -28,8 +28,8 @@ adversarial review → hard verify gate.**
   (`VERIFY_LEVEL=tdd`) or if the repo's verify command fails. Other subagents
   (Explore, Plan, reviewers) are never gated.
 - **`setup` skill** — `/powers:setup` rolls a repo out: detects test/build
-  commands, asks for `VERIFY_LEVEL`, generates CLAUDE.md plus verify.sh,
-  commits.
+  commands, asks for `VERIFY_LEVEL`, generates CLAUDE.md plus verify.sh, sets
+  `worktree.baseRef`, commits.
 - **`approve` shortcut** — `/powers:approve` after reviewing a pending spec
   or design doc: counts as explicit approval and commits it; a spec then
   continues into plan mode. User-invoked only.
@@ -50,7 +50,8 @@ The repo is its own marketplace:
 
 Run `/powers:setup` in the repo. It detects the project's test/build commands,
 asks which `VERIFY_LEVEL` you want (`tdd` strict / `build` relaxed), generates
-`CLAUDE.md` and `scripts/verify.sh` from the templates, runs verify.sh to prove
+`CLAUDE.md` and `scripts/verify.sh` from the templates, sets
+`worktree.baseRef: "head"` in `.claude/settings.json`, runs verify.sh to prove
 it works, and commits them. It never overwrites existing files — on an
 already-configured repo it only offers what's missing.
 
@@ -64,7 +65,10 @@ Manual fallback (what setup automates):
    script, Cargo.toml, gradlew — and warns loudly if it finds nothing.)
    It must be safe to run in a fresh checkout — worktree agents start with no
    deps installed; see the bootstrap guard in the template.
-3. `docs/specs/` — created automatically by the first brainstorm.
+3. `.claude/settings.json` — `{ "worktree": { "baseRef": "head" } }`.
+   Subagent worktrees otherwise branch from the remote default branch, and an
+   implementer on a feature branch won't see the spec committed there.
+4. `docs/specs/` — created automatically by the first brainstorm.
 
 ## Overriding per repo
 
