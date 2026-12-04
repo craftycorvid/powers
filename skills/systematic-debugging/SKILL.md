@@ -75,6 +75,6 @@ This skill ends where the failing test begins.
 ## Context Hygiene (Optional)
 
 When the investigation means reading many files or long traces, consider
-dispatching a read-only agent (the code-reviewer agent, or an inline
-read-only task) to trace the path and report a summary — dead-end
-exploration stays out of the main session. Per-bug judgment, not ceremony.
+dispatching the built-in Explore agent to trace the path and report a
+summary — dead-end exploration stays out of the main session. Per-bug
+judgment, not ceremony.

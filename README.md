@@ -2,7 +2,7 @@
 
 A thin, personal Claude Code plugin for a disciplined dev workflow:
 **brainstorm → committed spec → test-first implementation in worktrees →
-adversarial review → hard verify gate.**
+hard verify gate → review against the spec.**
 
 ## What's in the box
 
@@ -20,9 +20,10 @@ adversarial review → hard verify gate.**
   off to the tdd bug flow. Adapted from [obra/superpowers](https://github.com/obra/superpowers) (MIT).
 - **`implementer` agent** — one task per dispatch, test-first, in an isolated
   worktree, commits before finishing. Stops and reports on spec ambiguity.
-- **`code-reviewer` agent** — read-only, small/cheap model (haiku in Claude
-  Code), reviews a diff against its spec for correctness, scope creep, and
-  missing tests.
+- **`spec-reviewer` agent** — read-only, checks a change against its spec:
+  acceptance criteria met and tested, no scope creep, no crossed non-goals.
+  Bug-hunting is left to the built-in `/code-review`, which follows
+  `CLAUDE.md` and takes commit ranges.
 - **verify gate** — a `SubagentStop` hook, matched to the `implementer`
   agent only. Blocks it from finishing if it changed source without tests
   (`VERIFY_LEVEL=tdd`) or if the repo's verify command fails. Other subagents
@@ -100,5 +101,5 @@ them. Deliberately absent, and what covers it instead:
 | Worktree management skill          | `isolation: worktree` agent frontmatter     |
 | Plan orchestrator / task sequencer | Plan Mode + subagent dispatch               |
 | Session-start skill index hook     | Skill auto-routing from descriptions        |
-| Review-loop orchestration          | One `code-reviewer` agent; native iteration |
+| Correctness review                 | Built-in `/code-review` (`spec-reviewer` covers spec conformance only) |
 | PR → review → fix loop             | Built-in `/ship` and `/steward` (see Shipping) |
