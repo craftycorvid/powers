@@ -11,6 +11,8 @@ VERIFY_LEVEL=tdd
 
 ## Invariants
 
+- Never make a failing test, check, or review comment go away by weakening a
+  test or the spec. Fix the code, or change the spec openly and commit that.
 <!-- Rules that must survive every change. Things Claude could plausibly get
      wrong, not general good practice. Examples:
      - All money amounts are integer cents; never floats.

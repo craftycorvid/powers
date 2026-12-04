@@ -33,9 +33,6 @@ adversarial review → hard verify gate.**
 - **`approve` shortcut** — `/powers:approve` after reviewing a pending spec
   or design doc: counts as explicit approval and commits it; a spec then
   continues into plan mode. User-invoked only.
-- **`ship` shortcut** — `/powers:ship` when the branch's work is done: opens
-  the PR, requests + waits for Copilot's review, fixes what's relevant, states
-  why the rest was skipped. User-invoked only.
 
 ## Install
 
@@ -78,6 +75,21 @@ Manual fallback (what setup automates):
   repo's constitution. `VERIFY_LEVEL=build` is the built-in relaxation.
 - Uninstall entirely: `/plugin uninstall powers@powers`.
 
+## Shipping
+
+Use Claude Code's built-in `/ship`: it commits, pushes, opens the PR, reviews
+it, then watches it — fixing review findings and failing checks, answering
+threads — until it's merged or closed (up to 7 days). `/steward` is the same
+watch without the up-front review.
+
+The watch only reads bot comments from bots you name. For GitHub Copilot's
+review, request it on the PR (or turn on automatic Copilot review in the repo
+settings) and name its login, `copilot-pull-request-reviewer[bot]`, with `+`.
+
+The "never weaken a test or the spec to make feedback go away" rule lives in
+the `CLAUDE.md` template, so it applies to `/ship`'s fixes like everything
+else.
+
 ## How is this different from superpowers?
 
 The design rule: lean on Claude Code's native primitives instead of rebuilding
@@ -89,3 +101,4 @@ them. Deliberately absent, and what covers it instead:
 | Plan orchestrator / task sequencer | Plan Mode + subagent dispatch               |
 | Session-start skill index hook     | Skill auto-routing from descriptions        |
 | Review-loop orchestration          | One `code-reviewer` agent; native iteration |
+| PR → review → fix loop             | Built-in `/ship` and `/steward` (see Shipping) |
