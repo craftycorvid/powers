@@ -6,8 +6,8 @@
 # Fail-closed on real failures, silent when idle.
 #
 # Read-only agents (Explore, Plan, reviewers) must never reach this script:
-# the changed-file set below is the whole branch, not one agent's work, so
-# they would be blocked for changes they can't fix.
+# they run in the main checkout, where the changed-file set below is the whole
+# branch, so they would be blocked for changes they can't fix.
 set -uo pipefail
 
 # Run where the subagent worked: hook stdin JSON carries "cwd", which points
@@ -18,12 +18,24 @@ cd "${cwd:-${CLAUDE_PROJECT_DIR:-$PWD}}" 2>/dev/null || exit 0
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || exit 0   # nothing to gate
 
 # Changed files = uncommitted work (incl. untracked — a brand-new test file
-# must count) + commits since diverging from the default branch (first
-# resolvable ref wins). Empty set => read-only agent, free pass.
+# must count) + commits since this work began. Empty set => free pass.
+#
+# Where it began: in a linked worktree (isolation: worktree), where it forked
+# from the main checkout's HEAD. With worktree.baseRef=head that HEAD is a
+# feature branch whose earlier commits (the spec, other implementers' merged
+# work, the main session's own edits) aren't this agent's to answer for.
+# Elsewhere, the merge-base with the default branch (first resolvable ref wins).
 base=""
-for ref in origin/HEAD origin/main origin/master main master; do
-  base=$(git merge-base HEAD "$ref" 2>/dev/null) && break
-done
+if [ "$(git rev-parse --path-format=absolute --git-dir 2>/dev/null)" \
+     != "$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)" ]; then
+  main_head=$(git worktree list --porcelain 2>/dev/null | sed -n '2s/^HEAD //p')
+  [ -n "$main_head" ] && base=$(git merge-base HEAD "$main_head" 2>/dev/null)
+fi
+if [ -z "$base" ]; then
+  for ref in origin/HEAD origin/main origin/master main master; do
+    base=$(git merge-base HEAD "$ref" 2>/dev/null) && break
+  done
+fi
 changed=$( { git diff --name-only HEAD 2>/dev/null
              git ls-files --others --exclude-standard 2>/dev/null
              [ -n "$base" ] && [ "$base" != "$(git rev-parse HEAD 2>/dev/null)" ] \

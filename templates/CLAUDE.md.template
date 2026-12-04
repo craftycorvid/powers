@@ -4,10 +4,10 @@
      keep it short — every line here costs context in every conversation. -->
 
 VERIFY_LEVEL=tdd
-<!-- The powers verify-gate reads this line. `tdd` (default): subagents that
-     change source without changing tests are blocked. `build`: only the
-     verify command below must pass — use for repos where tests don't fit
-     (prototypes, infra glue, generated code). -->
+<!-- The powers verify-gate reads this line. `tdd` (default): an implementer
+     agent that changes source without changing tests is blocked. `build`:
+     only the verify command below must pass — use for repos where tests
+     don't fit (prototypes, infra glue, generated code). -->
 
 ## Invariants
 

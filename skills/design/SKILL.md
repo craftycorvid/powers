@@ -48,16 +48,16 @@ ambitions? Start from reality, not from the idea alone.
 **2. Ask questions.** Use AskUserQuestion when the answers are enumerable —
 a few independent multiple-choice questions can share one dialog, but a
 question whose answer shapes the next one waits its turn. Ask open-ended
-questions one per message. Focus on purpose, users, constraints, tech preferences, and what
-success looks like.
-Stop asking when you could write the design without guessing.
+questions one per message. Focus on purpose, users, constraints, tech
+preferences, and what success looks like. Stop asking when you could write
+the design without guessing.
 
 **3. Propose 2–3 architecture directions.** Present them conversationally
 with tradeoffs, leading with your recommendation and why. Apply YAGNI
 ruthlessly: strip anything not needed for the stated goal from every option,
-and say what you stripped. When the options differ in shape — a data model, an API, a layout —
-AskUserQuestion with a preview per option lets the user compare sketches
-side by side.
+and say what you stripped. When the options differ in shape — a data model,
+an API, a layout — AskUserQuestion with a preview per option lets the user
+compare sketches side by side.
 
 **4. Present the design in sections.** Each section short enough to review in
 one read. Ask after each section whether it's right so far; revise before

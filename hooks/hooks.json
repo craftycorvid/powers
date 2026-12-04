@@ -2,7 +2,7 @@
   "hooks": {
     "SubagentStop": [
       {
-        "matcher": "^powers:implementer$",
+        "matcher": "^(powers:)?implementer$",
         "hooks": [
           {
             "type": "command",

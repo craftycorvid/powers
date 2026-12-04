@@ -55,8 +55,9 @@ variables in one step: a fix you can't attribute is a fix you can't trust.
 
 A fix must explain *why* the failure happened. Defensive additions — null
 checks, try/catch, optional chaining, retries, sleeps — don't count as fixes
-unless the investigation shows the missing guard is the root cause. If a change would make the symptom disappear without explaining the
-mechanism, it's a symptom patch: reject it and keep investigating.
+unless the investigation shows the missing guard is the root cause. If a
+change would make the symptom disappear without explaining the mechanism,
+it's a symptom patch: reject it and keep investigating.
 
 ## Circuit Breaker: Three Strikes
 

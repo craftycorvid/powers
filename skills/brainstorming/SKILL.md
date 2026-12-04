@@ -45,8 +45,8 @@ decompose it, then brainstorm the first piece; each piece gets its own spec.
 **2. Ask questions.** Use AskUserQuestion when the answers are enumerable —
 a few independent multiple-choice questions can share one dialog, but a
 question whose answer shapes the next one waits its turn. Ask open-ended
-questions one per message. Focus on purpose, constraints, and success criteria.
-Stop asking when you could write the spec without guessing.
+questions one per message. Focus on purpose, constraints, and success
+criteria. Stop asking when you could write the spec without guessing.
 
 **3. Propose 2–3 approaches.** Present them conversationally with tradeoffs,
 leading with your recommendation and why. Apply YAGNI ruthlessly: strip

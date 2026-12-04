@@ -2,9 +2,11 @@
 name: setup
 description: >-
   Set up the current repo for the powers workflow: generate CLAUDE.md and
-  scripts/verify.sh from the plugin templates, detecting what's detectable and
-  asking about the rest. Use when the user asks to set up / initialize powers
-  in a repo. Not for general project scaffolding.
+  scripts/verify.sh from the plugin templates and set worktree.baseRef in
+  .claude/settings.json, detecting what's detectable and asking about the
+  rest. Use when the user asks to set up / initialize powers in a repo, or to
+  bring a repo set up by an older version up to date. Not for general project
+  scaffolding.
 allowed-tools: Read, Write, Edit, Bash(git *), Bash(chmod *), Bash(cp *), Bash(mkdir *), Bash(bash scripts/verify.sh), Bash(scripts/verify.sh)
 ---
 

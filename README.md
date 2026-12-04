@@ -69,6 +69,11 @@ Manual fallback (what setup automates):
    implementer on a feature branch won't see the spec committed there.
 4. `docs/specs/` — created automatically by the first brainstorm.
 
+Upgrading a repo set up before 0.7.0: run `/powers:setup` again to add the
+`worktree.baseRef` setting. The gate now reads `VERIFY_LEVEL` from
+`CLAUDE.md` only — a repo that declared it only in `AGENTS.md` falls back to
+`tdd` until the line moves.
+
 ## Overriding per repo
 
 - A repo-local skill at `.claude/skills/<name>/` shadows the plugin skill of
