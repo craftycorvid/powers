@@ -57,15 +57,11 @@ with tradeoffs, leading with your recommendation and why. Apply YAGNI
 ruthlessly: strip anything not needed for the stated goal from every option,
 and say what you stripped. When the options differ in shape — a data model,
 an API, a layout — AskUserQuestion with a preview per option lets the user
-compare sketches side by side.
-
-**4. Present the design in sections.** Each section short enough to review in
-one read. Ask after each section whether it's right so far; revise before
-moving on.
+compare sketches side by side. Once the user picks one, write the document.
 
 ## The Document
 
-Write the approved design to `docs/DESIGN.md`, with exactly these sections:
+Write the design to `docs/DESIGN.md`, with exactly these sections:
 
 - **Overview** — what the project is, for whom, why it should exist.
 - **Goals and non-goals** — explicit scope boundaries for the whole project.
@@ -82,9 +78,10 @@ Write the approved design to `docs/DESIGN.md`, with exactly these sections:
 Self-review the file before showing it: any TBDs or placeholders? Sections
 that contradict each other? A phase with no demonstrable outcome? Fix inline.
 
-Ask the user to review the document. When they approve, **commit it on the
-current branch** with message `design: <project-name>`. Then stop — what
-happens next is the user's call, not a prompt.
+Ask the user to review the whole document, and revise until they approve.
+When they approve, **commit it on the current branch** with message
+`design: <project-name>`. Then stop — what happens next is the user's
+call, not a prompt.
 
 ## The Design Is Living
 

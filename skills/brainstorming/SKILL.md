@@ -53,17 +53,12 @@ leading with your recommendation and why. Apply YAGNI ruthlessly: strip
 anything not needed for the stated goal from every option, and say what you
 stripped. When the options differ in shape — a data model, an API, a layout —
 AskUserQuestion with a preview per option lets the user compare sketches
-side by side.
-
-**4. Present the design in sections.** Each section short enough to review in
-one read (a few sentences to ~200 words). Ask after each section whether it's
-right so far; revise before moving on. Cover what the spec will cover — no
-more.
+side by side. Once the user picks one, write the spec.
 
 ## The Spec
 
-Write the approved design to `docs/specs/YYYY-MM-DD-<slug>.md` in the host
-repo, with exactly these sections:
+Write the spec to `docs/specs/YYYY-MM-DD-<slug>.md` in the host repo, with
+exactly these sections:
 
 - **Problem statement** — what's broken or missing, for whom.
 - **Approach** — the chosen design, plus each rejected alternative with the
@@ -75,10 +70,11 @@ repo, with exactly these sections:
 Self-review the file before showing it: any TBDs or placeholders? Sections
 that contradict each other? A requirement readable two ways? Fix inline.
 
-Ask the user to review the spec file. When they approve, **commit it on the
-current branch** with message `spec: <slug>`. This commit must exist before
-any implementation starts. (`/powers:approve` is the fast path: it counts as
-explicit approval and continues into commit + plan mode.)
+Ask the user to review the whole spec file, and revise until they approve.
+When they approve, **commit it on the current branch** with message
+`spec: <slug>`. This commit must exist before any implementation starts.
+(`/powers:approve` is the fast path: it counts as explicit approval and
+continues into commit + plan mode.)
 
 ## The Spec Is Versioned
 
